@@ -1,125 +1,134 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html>
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>厉川的个人主页</title>
-*/
-:root {
---bg-primary: #0a0a0f;
---text-primary: #ffffff;
---accent-color: rgba(255, 255, 255, 0.15);
-}
-body {
-margin: 0;
-background: radial-gradient(circle at 50% 0%, #1e1b4b 0%, #09090b 75%);
-color: var(--text-primary);
-font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
-min-height: 100vh;
-}
-.glass-nav {
-position: sticky;
-top: 15px;
-max-width: 800px;
-margin: 0 auto;
-padding: 12px 24px;
-background: rgba(255, 255, 255, 0.08);
-backdrop-filter: blur(20px);
--webkit-backdrop-filter: blur(20px);
-border: 1px solid rgba(255, 255, 255, 0.18);
-border-radius: 999px;
-display: flex;
-justify-content: space-between;
-align-items: center;
-}
-.hero {
-text-align: center;
-padding: 100px 20px;
-}
-.hero-title {
-font-size: 3.5rem;
-background: linear-gradient(135deg, #fff 0%, #a5b4fc 100%);
--webkit-background-clip: text;
--webkit-text-fill-color: transparent;
-}
-/* JavaScript 脚本：股市模拟与游戏交互 */
-// 股市模拟核心逻辑
-let marketIndex = 1420.50;
-function updateMarket() {
-const change = (Math.random() - 0.48) * 15;
-marketIndex = Math.max(100, marketIndex + change);
-document.getElementById('marketIndex').innerText = marketIndex.toFixed(2);
-}
-setInterval(updateMarket, 2000);
-function buyStock() {
-alert('已成功模拟买入，当前指数: ' + marketIndex.toFixed(2));
-}
-function sellStock() {
-alert('已成功模拟卖出，当前指数: ' + marketIndex.toFixed(2));
-}
-// 猜数字逻辑
-const targetNumber = Math.floor(Math.random() * 100) + 1;
-function checkGuess() {
-const guess = document.getElementById('numberGuess').value;
-const result = document.getElementById('guessResult');
-if (guess == targetNumber) {
-result.innerText = '恭喜你，猜对了！';
-} else if (guess < targetNumber) {
-result.innerText = '猜小了，往大猜。';
-} else {
-result.innerText = '猜大了，往小猜。';
-}
-}
+  <meta charset="UTF-8">
+  <title>厉川的个人主页</title>
+  <style>
+    :root {
+      --bg-primary: #0a0a0f;
+      --text-primary: #ffffff;
+    }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at 50% 0%, #1e1b4b 0%, #09090b 75%);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystem-Font, 'SF Pro Display', sans-serif;
+      min-height: 100vh;
+    }
+    .glass-nav {
+      position: sticky;
+      top: 15px;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .hero {
+      text-align: center;
+      padding: 100px 20px;
 
-<link rel="stylesheet" href="style.css" />
+    }
+    .hero-title {
+      font-size: 3.5rem;
+      background: linear-gradient(135deg, #fff 0%, #a5b4fc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .game-card {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 12px;
+    }
+    .stock-display {
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+  </style>
 </head>
 <body>
-<!-- 苹果液态玻璃导航栏 -->
-<nav class="glass-nav">
-<div class="nav-brand">厉川</div>
-<div class="nav-links">
-<a href="#home">首页</a>
-<a href="#games">游戏厅</a>
-<a href="#stock">股市模拟</a>
-</div>
-</nav>
-<!-- 首屏区域 -->
-<section id="home" class="hero">
-<div class="hero-content">
-<h1 class="hero-title">厉川</h1>
-<p class="hero-subtitle">欢迎来到我的个人空间</p>
-</div>
-</section>
-<!-- 游戏区域 -->
-<section id="games">
-<h2>互动小游戏</h2>
-<!-- 猜数字 -->
-<div class="game-card">
-<h3>猜数字</h3>
-<input type="number" id="numberGuess" placeholder="输入数字">
-<button onclick="checkGuess()">猜一猜</button>
-<p id="guessResult"></p>
-</div>
-<!-- 打砖块 -->
-<div class="game-card">
-<h3>经典打砖块</h3>
-<canvas id="brickGame" width="400" height="300"></canvas>
-</div>
-<!-- 扫雷 -->
-<div class="game-card">
-<h3>扫雷游戏</h3>
-<div id="minesweeperBoard"></div>
-</div>
-</section>
-<!-- 股市模拟区域 -->
-<section id="stock">
-<h2>股票交易模拟</h2>
-<div class="stock-display">
-<p>当前指数: <span id="marketIndex">1000.00</span></p>
-<button onclick="buyStock()">买入</button>
-<button onclick="sellStock()">卖出</button>
-</div>
-</section>
-<script src="script.js"></script>
+  <nav class="glass-nav">
+    <div class="nav-brand">厉川</div>
+    <div class="nav-links">
+      <a href="#home">首页</a>
+      <a href="#games">游戏厅</a>
+      <a href="#stock">股市模拟</a>
+    </div>
+  </nav>
+
+  <section id="home" class="hero">
+    <div class="hero-content">
+      <h1 class="hero-title">厉川</h1>
+      <p>欢迎来到我的个人空间</p>
+    </div>
+  </section>
+
+  <section id="games">
+    <h2>互动小游戏</h2>
+    <div class="game-card">
+      <h3>猜数字</h3>
+      <input type="number" id="numberGuess" placeholder="输入数字">
+      <button onclick="checkGuess()">猜一猜</button>
+      <p id="guessResult"></p>
+    </div>
+    <div class="game-card">
+      <h3>经典打砖块</h3>
+      <canvas id="brickGame" width="400" height="300"></canvas>
+    </div>
+    <div class="game-card">
+      <h3>扫雷游戏</h3>
+      <div id="minesweeperBoard"></div>
+    </div>
+  </section>
+
+  <section id="stock">
+    <h2>股票交易模拟</h2>
+    <div class="stock-display">
+      <p>当前指数: <span id="marketIndex">1000.00</span></p>
+      <button onclick="buyStock()">买入</button>
+      <button onclick="sellStock()">卖出</button>
+    </div>
+  </section>
+
+  <script>
+    let marketIndex = 1420.50;
+
+    function updateMarket() {
+      const change = (Math.random() - 0.48) * 15;
+      marketIndex = Math.max(100, marketIndex + change);
+      document.getElementById('marketIndex').innerText = marketIndex.toFixed(2);
+    }
+
+    setInterval(updateMarket, 2000);
+
+    function buyStock() {
+      alert('已成功模拟买入，当前指数: ' + marketIndex.toFixed(2));
+    }
+
+    function sellStock() {
+      alert('已成功模拟卖出，当前指数: ' + marketIndex.toFixed(2));
+    }
+
+    const targetNumber = Math.floor(Math.random() * 100) + 1;
+
+    function checkGuess() {
+      const guess = document.getElementById('numberGuess').value;
+      const result = document.getElementById('guessResult');
+      if (guess == targetNumber) {
+        result.innerText = '恭喜你，猜对了！';
+      } else if (guess < targetNumber) {
+        result.innerText = '猜小了，往大猜。';
+      } else {
+        result.innerText = '猜大了，往小猜。';
+      }
+    }
+  </script>
 </body>
 </html>
