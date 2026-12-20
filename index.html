@@ -3,364 +3,123 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>厉川· 互动游乐场</title>
-<style>
+<title>厉川的个人主页</title>
+*/
 :root {
-  --bg: #0f172a;
-  --surface: #1e293b;
-  --surface-2: #334155;
-  --text: #f8fafc;
-  --muted: #94a3b8;
-  --primary: #3b82f6;
-  --accent: #10b981;
-  --border: #475569;
+--bg-primary: #0a0a0f;
+--text-primary: #ffffff;
+--accent-color: rgba(255, 255, 255, 0.15);
 }
-* { box-sizing: border-box; margin: 0; padding: 0; }
-body { font-family: system-ui, -apple-system, sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  min-height: 100vh;
+body {
+margin: 0;
+background: radial-gradient(circle at 50% 0%, #1e1b4b 0%, #09090b 75%);
+color: var(--text-primary);
+font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+min-height: 100vh;
 }
-
-/* 导航栏 */
-header {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  background: rgba(15, 23, 42, 0.85);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border);
+.glass-nav {
+position: sticky;
+top: 15px;
+max-width: 800px;
+margin: 0 auto;
+padding: 12px 24px;
+background: rgba(255, 255, 255, 0.08);
+backdrop-filter: blur(20px);
+-webkit-backdrop-filter: blur(20px);
+border: 1px solid rgba(255, 255, 255, 0.18);
+border-radius: 999px;
+display: flex;
+justify-content: space-between;
+align-items: center;
 }
-
-ul.nav-list {
-  list-style: none;
-  display: flex;
-  justify-content: center;
-  gap: 2rem;
-  padding: 1rem;
+.hero {
+text-align: center;
+padding: 100px 20px;
 }
-
-ul.nav-list li a {
-
-  color: var(--text);
-  text-decoration: none;
-  font-weight: 500;
+.hero-title {
+font-size: 3.5rem;
+background: linear-gradient(135deg, #fff 0%, #a5b4fc 100%);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
 }
-
-ul.nav-list li a.active,
-ul.nav-list li a:hover {
-  color: var(--primary);
+/* JavaScript 脚本：股市模拟与游戏交互 */
+// 股市模拟核心逻辑
+let marketIndex = 1420.50;
+function updateMarket() {
+const change = (Math.random() - 0.48) * 15;
+marketIndex = Math.max(100, marketIndex + change);
+document.getElementById('marketIndex').innerText = marketIndex.toFixed(2);
 }
-
-/* 主体容器 */
-main {
-
-  max-width: 800px;
-  margin: 2rem auto;
-  padding: 0 1rem;
+setInterval(updateMarket, 2000);
+function buyStock() {
+alert('已成功模拟买入，当前指数: ' + marketIndex.toFixed(2));
 }
-
-section {
-  margin-bottom: 3rem;
+function sellStock() {
+alert('已成功模拟卖出，当前指数: ' + marketIndex.toFixed(2));
 }
-
-h2 {
-  margin-bottom: 1rem;
-  color: var(--primary);
+// 猜数字逻辑
+const targetNumber = Math.floor(Math.random() * 100) + 1;
+function checkGuess() {
+const guess = document.getElementById('numberGuess').value;
+const result = document.getElementById('guessResult');
+if (guess == targetNumber) {
+result.innerText = '恭喜你，猜对了！';
+} else if (guess < targetNumber) {
+result.innerText = '猜小了，往大猜。';
+} else {
+result.innerText = '猜大了，往小猜。';
 }
-
-/* 游戏卡片通用样式 */
-.game-container {
-  background: var(--surface);
-  padding: 1.5rem;
-  border-radius: 0.75rem;
-  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
 }
 
-.control-group, p {
-  margin-bottom: 1rem;
-}
-
-input[type="number"],
-button {
-  padding: 0.5rem 1rem;
-  border-radius: 0.25rem;
-  border: 1px solid var(--border);
-  background: var(--surface-2);
-  color: var(--text);
-}
-
-button:hover {
-  background: var(--primary);
-  border-color: var(--primary;
-  cursor: pointer;
-}
-
-/* 扫雷格子 */
-.minesweeper-grid {
-  display: grid;
-  grid-template-columns: repeat(9, 1fr);
-  gap: 2px;
-  max-width: 300px;
-}
-
-.minesweeper-cell {
-  aspect-ratio: 1 / 1;
-  background: var(--surface-2);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  font-weight: bold;
-}
-
-.minesweepercell:hover {
-  background: var(--surface);
-}
-</style>
+<link rel="stylesheet" href="style.css" />
 </head>
 <body>
-
-<header>
-<ul class="nav-list">
-<li><a href="#home" class="active">首页</a></li>
-<li><a href="#guess">猜数字</a></li>
-<li><a href="#breakout">打砖块</a></li>
-<li><a href="#minesweeper">扫雷</a></li>
-</ul>
-</header>
-
-<main id="home">
-<h2>厉川nb</h2>
-<p>在这里你可以体验三款内置小游戏。使用上方导航栏切换到对应游戏即可开始挑战。</p>
-<p>提示：打砖块支持触控滑动或键盘方向键/鼠标点击控制，扫雷支持点击挖开与长按/右键插旗。</p>
-</main>
-
-<main id="guess">
-<h2>猜数字游戏</h2>
-<div class="control-group">
-请输入1到100之间的数字：<input type="number" id="guessInput" min="1" max="100" />
-<button onclick="checkGuess()">猜一下</button>
+<!-- 苹果液态玻璃导航栏 -->
+<nav class="glass-nav">
+<div class="nav-brand">厉川</div>
+<div class="nav-links">
+<a href="#home">首页</a>
+<a href="#games">游戏厅</a>
+<a href="#stock">股市模拟</a>
 </div>
-<div id="guessResult">猜测提示将显示在这里。</div>
-<div id="guessStats">已猜次数：0 | 本地最佳：未记录</div>
-</main>
-
-<main id="breakout">
-<h2>打砖块游戏（简化触摸）</h2>
-<div class="control-group">
-<canvas id="breakoutCanvas" width="480" height="320" style="background:#000; display:block; margin: 0 auto;"></canvas>
-<div class="control-group" style="text-align: center; margin-top: 1rem;">
-<button onclick="startGame()">开始/重置游戏</button>
+</nav>
+<!-- 首屏区域 -->
+<section id="home" class="hero">
+<div class="hero-content">
+<h1 class="hero-title">厉川</h1>
+<p class="hero-subtitle">欢迎来到我的个人空间</p>
 </div>
+</section>
+<!-- 游戏区域 -->
+<section id="games">
+<h2>互动小游戏</h2>
+<!-- 猜数字 -->
+<div class="game-card">
+<h3>猜数字</h3>
+<input type="number" id="numberGuess" placeholder="输入数字">
+<button onclick="checkGuess()">猜一猜</button>
+<p id="guessResult"></p>
 </div>
-</main>
-
-<main id="minesweeper">
-<h2>扫雷9×9版</h2>
-<div class="control-group">
-<button onclick="resetMinesweeper()">重新开始</button>
+<!-- 打砖块 -->
+<div class="game-card">
+<h3>经典打砖块</h3>
+<canvas id="brickGame" width="400" height="300"></canvas>
 </div>
-<div id="minesweeperGrid" class="minesweeper-grid"></div>
-</main>
-
-<script>
-// 基础逻辑桩与路由状态
-document.querySelectorAll('.nav-list a').forEach(link => {
-  link.addEventListener('click', (e) => {
-    e.preventDefault();
-    document.querySelectorAll('.nav-list a').forEach(a => a.classList.remove('active'));
-    link.classList.add('active');
-    document.querySelectorAll('main').forEach(m => m.style.display = 'none');
-    document.querySelector(link.getAttribute('href')).style.display = 'block';
-  });
-});
-
-// 默认仅显示首页
-document.querySelectorAll('main').forEach((m, idx) => {
-  if (idx !== 0) m.style.display = 'none';
-});
-
-// 猜数字逻辑
-let targetNumber = Math.floor(Math.random() * 100) + 1;
-let attempts = 0;
-let bestScore = localStorage.getItem('guessBest') || null;
-
-document.getElementById('guessStats').textContent = `已猜次数：${attempts} | 本地最佳：${bestScore ? bestScore + '次' : '未记录'}`;
-
-function checkGuess() {
-  const input = document.getElementById('guessInput');
-  const userGuess = parseInt(input.value);
-  const resEl = document.getElementById('guessResult');
-  const statsEl = document.getElementById('guessStats');
-
-  if (isNaN(userGuess) || userGuess < 1 || userGuess > 100) {
-    resEl.textContent = '请输入1到100之间的有效数字。';
-    return;
-  }
-
-  attempts++;
-
-  if (userGuess === targetNumber) {
-    resEl.textContent = `恭喜你！猜对了，数字就是 ${targetNumber}。`;
-    if (!bestScore || attempts < bestScore) {
-      bestScore = attempts;
-      localStorage.setItem('guessBest', bestScore);
-    }
-    targetNumber = Math.floor(Math.random() * 100) + 1;
-    attempts = 0;
-  } else if (userGuess < targetNumber) {
-    resEl.textContent = '太小了，再试大一点的吧。';
-  } else {
-    resEl.textContent = '太大了，再试小一点的吧。';
-  }
-
-  statsEl.textContent = `已猜次数：${attempts} | 本地最佳：${bestScore ? bestScore + '次' : '未记录'}`;
-  input.value = '';
-}
-
-// 打砖块Canvas
-const canvas = document.getElementById('breakoutCanvas');
-const ctx = canvas.getContext('2d');
-let paddleX = (canvas.width - 75) / 2;
-let rightPressed = false;
-let leftPressed = false;
-
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Right' || e.key === 'ArrowRight') rightPressed = true;
-  else if (e.key === 'Left' || e.key === 'ArrowLeft') leftPressed = true;
-});
-
-document.addEventListener('keyup', (e) => {
-  if (e.key === 'Right' || e.key === 'ArrowRight') rightPressed = false;
-  else if (e.key === 'Left' || e.key === 'ArrowLeft') leftPressed = false;
-});
-
-canvas.addEventListener('touchmove', (e) => {
-  const relativeX = e.touches[0].clientX - canvas.getBoundingClientRect().left;
-  if (relativeX > 35 && relativeX < canvas.width - 35) {
-    paddleX = relativeX - 35;
-  }
-});
-
-let breakoutInterval = null;
-
-function startGame() {
-  if (breakoutInterval) clearInterval(breakoutInterval);
-  let x = canvas.width / 2;
-  let y = canvas.height - 30;
-  let dx = 2;
-  let dy = -2;
-  const paddleHeight = 10;
-  const paddleWidth = 75;
-  paddleX = (canvas.width - paddleWidth) / 2;
-
-  const brickRowCount = 3;
-  const brickColumnCount = 5;
-  const brickWidth = 75;
-  const brickHeight = 20;
-  const brickPadding = 10;
-  const brickOffsetTop = 30;
-  const brickOffsetLeft = 35;
-
-  const bricks = [];
-  for (let c = 0; c < brickColumnCount; c++) {
-    bricks[c] = [];
-    for (let r = 0; r < brickRowCount; r++) {
-      bricks[c][r] = { x: 0, y: 0, status: 1 };
-    }
-  }
-
-  breakoutInterval = setInterval(() => {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-    for (let c = 0; c < brickColumnCount; c++) {
-      for (let r = 0; r < brickRowCount; r++) {
-        const b = bricks[c][r];
-        if (b.status === 1) {
-          const brickX = (c * (brickWidth + brickPadding)) + brickOffsetLeft;
-          const brickY = (r * (brickHeight + brickPadding)) + brickOffsetTop;
-          b.x = brickX;
-          b.y = brickY;
-          ctx.beginPath();
-          ctx.rect(brickX, brickY, brickWidth, brickHeight);
-          ctx.fillStyle = '#0095DD';
-          ctx.fill();
-          ctx.closePath();
-        }
-      }
-    }
-
-    ctx.beginPath();
-    ctx.arc(x, y, 8, 0, Math.PI * 2);
-    ctx.fillStyle = '#ffffff';
-    ctx.fill();
-    ctx.closePath();
-
-    ctx.beginPath();
-    ctx.rect(paddleX, canvas.height - paddleHeight, paddleWidth, paddleHeight);
-    ctx.fillStyle = '#0095DD';
-    ctx.fill();
-    ctx.closePath();
-
-    if (rightPressed && paddleX < canvas.width - paddleWidth) paddleX += 7;
-    if (leftPressed && paddleX > 0) paddleX -= 7;
-
-    if (x + dx > canvas.width - 8 || x + dx < 8) dx = -dx;
-    if (y + dy < 8) dy = -dy;
-    else if (y + dy > canvas.height - 8) {
-      if (x > paddleX && x < paddleX + paddleWidth) dy = -dy;
-      else {
-        clearInterval(breakoutInterval);
-        breakoutInterval = null;
-        alert('游戏结束');
-      }
-    }
-
-    x += dx;
-    y += dy;
-  }, 16);
-}
-
-// 扫雷9×9逻辑
-function resetMinesweeper() {
-  const grid = document.getElementById('minesweeperGrid');
-  grid.innerHTML = '';
-  const cells = [];
-  let flagged = false;
-
-  const modeToggle = document.createElement('button');
-  modeToggle.textContent = '当前触控模式：挖开';
-  modeToggle.style.gridColumn = 'span 9';
-  modeToggle.style.marginBottom = '0.5rem';
-  modeToggle.onclick = () => {
-    flagged = !flagged;
-    modeToggle.textContent = flagged ? '当前触控模式：插旗' : '当前触控模式：挖开';
-  };
-  grid.appendChild(modeToggle);
-
-  for (let i = 0; i < 81; i++) {
-    const cell = document.createElement('div');
-    cell.className = 'minesweeper-cell';
-    cell.textContent = '';
-    cell.addEventListener('click', () => {
-      if (flagged) {
-        cell.style.background = '#eab308';
-      } else {
-        cell.style.background = '#475569';
-      }
-    });
-
-    cell.addEventListener('contextmenu', (e) => {
-      e.preventDefault();
-      cell.style.background = '#eab308';
-    });
-
-    grid.appendChild(cell);
-  }
-}
-
-resetMinesweeper();
-</script>
+<!-- 扫雷 -->
+<div class="game-card">
+<h3>扫雷游戏</h3>
+<div id="minesweeperBoard"></div>
+</div>
+</section>
+<!-- 股市模拟区域 -->
+<section id="stock">
+<h2>股票交易模拟</h2>
+<div class="stock-display">
+<p>当前指数: <span id="marketIndex">1000.00</span></p>
+<button onclick="buyStock()">买入</button>
+<button onclick="sellStock()">卖出</button>
+</div>
+</section>
+<script src="script.js"></script>
 </body>
 </html>
